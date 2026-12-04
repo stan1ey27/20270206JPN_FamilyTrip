@@ -48,7 +48,6 @@ const TODOS = [
   { id: "t-tds", text: "搶迪士尼海洋 2/7 門票（12/7 13:00）", due: "2026-12-07" },
   { id: "t-disneyhotel", text: "決定 2/6 飯店：等迪士尼飯店最新價格，跟暫定的舞濱飯店比較後定案", due: "盡快" },
   { id: "t-transfer", text: "確認 3 段接送的上車時間、地點、司機聯絡方式（LINE／電話）", due: "出發前一週" },
-  { id: "t-monday", text: "確認 MONday 淺草橋已訂房（2/7、2/8、2/9 三晚）並存好訂房確認信", due: "盡快" },
   { id: "t-esim", text: "每人準備日本 eSIM／網卡（迪士尼 App 一定要有網路）", due: "1 月" },
   { id: "t-sky", text: "搶 SHIBUYA SKY 2/9 日落場（1/25 23:00）", due: "2027-01-25" },
   { id: "t-skytree", text: "訂晴空塔展望台票（官網可指定時段，2/8 傍晚）", due: "1 月" },
@@ -121,7 +120,7 @@ const HOTELS = [
     name: "MONday Apart Premium 秋葉原淺草橋站",
     en: "MONday Apart Premium Akihabara Asakusabashi Sta.",
     status: "ok",
-    statusText: "已決定・2/7、2/8、2/9 三晚",
+    statusText: "✅ 已訂房・2/7、2/8、2/9 三晚",
     address: "東京都台東區淺草橋 1-5-2（〒111-0053）",
     details: [
       "Superior Family Room・禁菸・34㎡・2 張單人床＋1 組上下舖（一間最多 4 床）",

@@ -63,7 +63,7 @@ document.getElementById("hotels").innerHTML = HOTELS.map(h => `
     <h3>${escapeHtml(h.name)}</h3>
     <div class="en">${escapeHtml(h.en)}<br>📍 ${escapeHtml(h.address)}</div>
     <ul>${h.details.map(d => `<li>${escapeHtml(d)}</li>`).join("")}</ul>
-    ${h.id === "monday-asakusabashi" ? `<p class="muted small">💰 8 人分 3 間（3＋3＋2）估算：每晚約 NT$${(est / HOTEL_ESTIMATE.nights).toLocaleString()}，3 晚約 <b>NT$${est.toLocaleString()}</b>（不含城市稅，房價會變動）</p>` : ""}
+    ${h.id === "monday-asakusabashi" ? `<p class="muted small">💰 8 人分 3 間（3＋3＋2）依 Emma 報價估算：每晚約 NT$${(est / HOTEL_ESTIMATE.nights).toLocaleString()}，3 晚約 <b>NT$${est.toLocaleString()}</b>（不含城市稅，實際金額以訂房確認信為準）</p>` : ""}
     ${h.link ? `<a class="btn sm" href="${h.link}" target="_blank" rel="noopener">飯店官網 ↗</a>` : ""}
     <a class="btn sm ghost" href="${h.map}" target="_blank" rel="noopener">Google 地圖 ↗</a>
   </div>`).join("");
