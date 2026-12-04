@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>景點介紹・東京甩尾 2027</title>
+  <meta name="theme-color" content="#D9472B">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛩️</text></svg>">
+  <link rel="stylesheet" href="vendor/huninn/huninn.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="container">
+    <div class="page-hero">
+      <h1>⛩️ 景點介紹</h1>
+      <p>行程裡的景點和備用景點，點卡片看開放時間、門票、交通與小撇步。</p>
+    </div>
+    <div class="filters">
+      <div id="dayChips" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+      <input type="search" class="search" id="q" placeholder="🔍 搜尋景點…">
+    </div>
+    <div class="grid three" id="grid"></div>
+    <p class="muted center" id="empty" hidden>找不到符合的景點</p>
+  </main>
+  <script src="js/data.js"></script>
+  <script src="js/credits.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    renderHeader("spots");
+    const FILTERS = [{ id: "all", label: "全部" }, ...DAYS.map(d => ({ id: "d" + d.day, label: "Day " + d.day, color: d.color })), { id: "backup", label: "備用" }];
+    let cur = "all";
+    document.getElementById("dayChips").innerHTML = FILTERS.map(f => `<button class="chip" data-f="${f.id}">${f.label}</button>`).join("");
+    function render() {
+      const q = document.getElementById("q").value.trim().toLowerCase();
+      document.querySelectorAll("#dayChips .chip").forEach(c => c.classList.toggle("active", c.dataset.f === cur));
+      const list = SPOTS.filter(s => {
+        const days = daysOfSpot(s.id).map(d => "d" + d.day);
+        if (cur === "backup" && days.length) return false;
+        if (cur.startsWith("d") && !days.includes(cur)) return false;
+        return !q || (s.name + s.en + s.summary + (s.description || "")).toLowerCase().includes(q);
+      });
+      document.getElementById("empty").hidden = list.length > 0;
+      document.getElementById("grid").innerHTML = list.map(s => {
+        const d = daysOfSpot(s.id)[0];
+        const pill = `<span class="day-pill" style="--c:${d ? d.color : "#8A8797"}">${d ? "Day " + daysOfSpot(s.id).map(x => x.day).join("・") : "備用"}</span>`;
+        return `<button class="card spot-card" data-spot="${s.id}">
+          ${photoDiv(s, "", pill)}
+          <div class="body"><h3>${escapeHtml(s.name)}</h3><div class="en">${catOf(s).icon} ${escapeHtml(s.en)}</div><p>${escapeHtml(s.summary)}</p></div>
+        </button>`;
+      }).join("");
+      loadImages();
+    }
+    document.getElementById("dayChips").addEventListener("click", e => { const c = e.target.closest("[data-f]"); if (c) { cur = c.dataset.f; render(); } });
+    document.getElementById("q").addEventListener("input", render);
+    document.getElementById("grid").addEventListener("click", e => { const c = e.target.closest("[data-spot]"); if (c) openSpot(c.dataset.spot); });
+    render();
+    if (getSpot(location.hash.slice(1))) openSpot(location.hash.slice(1));
+    renderFooter();
+  </script>
+</body>
+</html>

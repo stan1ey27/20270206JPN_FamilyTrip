@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>迪士尼海洋攻略・東京甩尾 2027</title>
+  <meta name="theme-color" content="#2A7FBA">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌋</text></svg>">
+  <link rel="stylesheet" href="vendor/huninn/huninn.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="tds-hero">
+    <main class="container">
+      <div class="page-hero">
+        <h1>🌋 東京迪士尼海洋 攻略</h1>
+        <p>Day 2・2/7（日）大年初二・一整天。週日＋春節＝人潮爆多，靠 App 和分組才玩得多！</p>
+      </div>
+      <div class="grid four">
+        <div class="card stat"><div class="k">日期</div><div class="v">2/7（日）</div></div>
+        <div class="card stat"><div class="k">開園（以官網為準）</div><div class="v">約 09:00–21:00</div></div>
+        <div class="card stat"><div class="k">門票開賣</div><div class="v" id="tdsLeft" style="font-size:1.05rem"></div></div>
+        <div class="card stat"><div class="k">2 月天氣</div><div class="v">2～10°C</div></div>
+      </div>
+    </main>
+  </div>
+
+  <main class="container">
+    <section class="block">
+      <div class="block-title"><span class="seal">図</span><h2>園區示意圖</h2></div>
+      <p class="muted" style="margin-top:-6px">點區域看裡面有哪些設施。這是自己畫的位置示意圖（非實際比例），正式地圖請看官方 App 或入口拿的紙本 Guide Map。</p>
+      <div class="tds-map-wrap">
+        <div class="card tds-map"><svg id="tdsSvg" viewBox="0 0 800 640" role="img" aria-label="迪士尼海洋各區示意圖"></svg></div>
+        <div class="card port-panel" id="portPanel"></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-title"><span class="seal">順</span><h2>建議玩法（8 人、刺激優先）</h2></div>
+      <div class="card"><ol class="plan" id="plan"></ol></div>
+    </section>
+
+    <section class="block">
+      <div class="block-title"><span class="seal">激</span><h2>必玩設施排行</h2></div>
+      <div class="card" style="overflow-x:auto">
+        <table class="simple" id="rank"></table>
+        <p class="muted small" style="margin-bottom:0">🎢 刺激度：🔥🔥🔥 刺激／🔥🔥 普通／🔥 輕鬆。<span class="pay DPA">DPA</span> 付費快速通關、<span class="pay PP">PP</span> 免費 Priority Pass，適用設施會調整，當天以 App 為準。</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-title"><span class="seal">App</span><h2>App 設定（出發前一定要做）</h2></div>
+      <div class="card"><ol class="steps" id="appSteps"></ol>
+        <div class="callout warn">📶 App 一整天都要用網路，每人都要有 eSIM／網卡，並帶行動電源。</div>
+        <a class="btn sm" href="https://www.tokyodisneyresort.jp/tc/tds/" target="_blank" rel="noopener">迪士尼海洋官網 ↗</a>
+        <a class="btn sm ghost" href="https://www.tokyodisneyresort.jp/tc/ticket/index.html" target="_blank" rel="noopener">門票官網 ↗</a>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-title"><span class="seal">技</span><h2>小撇步</h2></div>
+      <div class="grid three" id="tips"></div>
+    </section>
+
+    <section class="block">
+      <div class="block-title"><span class="seal">移</span><h2>閉園後：拿行李去淺草橋</h2></div>
+      <div class="card info">
+        <p>LINE 討論的安排是「海洋玩整天 → 晚上拉行李回東京住」。建議這樣做：</p>
+        <ol>
+          <li>早上退房時，大行李寄放在迪士尼飯店櫃台（Check-in 時先確認可以寄到晚上）。</li>
+          <li>閉園後回飯店拿行李。</li>
+          <li><b>最省力：</b>事先預約大型計程車（Jumbo Taxi／9 人座）到淺草橋，約 30 分鐘；或分 3 台一般計程車。</li>
+          <li>搭電車：舞濱 → JR 京葉線 → 八丁堀轉日比谷線 → 秋葉原轉 JR 總武線 → 淺草橋，約 50～60 分鐘，拖大行李轉 3 次車很累，不推薦。</li>
+        </ol>
+        <div class="callout info">💡 另一個選項：早上把大行李用飯店的宅急便寄到 MONday（通常隔天才到），晚上只帶隨身行李搭電車。要先跟兩邊飯店確認可以收件。</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/disneysea.js"></script>
+  <script src="js/tds-page.js"></script>
+</body>
+</html>

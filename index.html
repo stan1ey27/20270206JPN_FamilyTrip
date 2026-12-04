@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>東京甩尾 2027・家族旅行總覽</title>
+  <meta name="description" content="2027/2/6–2/10 東京家族旅行：航班、住宿、每日行程、迪士尼海洋攻略、地圖與實用資訊">
+  <meta name="theme-color" content="#D9472B">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗼</text></svg>">
+  <link rel="stylesheet" href="vendor/huninn/huninn.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <section class="hero">
+    <div class="container hero-inner">
+      <span class="kicker">🧧 大年初一出發・8 人同行</span>
+      <h1>老屁孩揪小屁孩<br><span class="accent">東京甩尾</span></h1>
+      <p class="sub">2027/2/6（六）～ 2/10（三）・5 天 4 夜</p>
+      <div class="countdown" id="countdown" aria-live="polite"></div>
+      <p class="muted" id="countdownLabel">距離 JL802 起飛</p>
+    </div>
+    <svg class="hero-art" viewBox="0 0 1100 220" aria-hidden="true">
+      <circle cx="840" cy="70" r="44" fill="#E9573F" opacity=".9"/>
+      <!-- 富士山 -->
+      <path d="M380 200 L520 70 Q540 54 560 70 L700 200 Z" fill="#7C8DB8"/>
+      <path d="M494 95 L520 70 Q540 54 560 70 L586 95 L566 88 L552 100 L540 86 L526 100 L512 88 Z" fill="#fff"/>
+      <!-- 晴空塔 -->
+      <g fill="#24356B">
+        <polygon points="905,200 915,40 921,40 931,200"/>
+        <rect x="908" y="78" width="20" height="10" rx="3"/>
+        <rect x="910" y="110" width="16" height="8" rx="3"/>
+        <rect x="917" y="14" width="2" height="28"/>
+      </g>
+      <!-- 鳥居 -->
+      <g fill="#D9472B">
+        <rect x="160" y="96" width="150" height="12" rx="4"/>
+        <path d="M146 84 Q235 70 324 84 L320 96 Q235 86 150 96 Z"/>
+        <rect x="180" y="104" width="12" height="96"/>
+        <rect x="278" y="104" width="12" height="96"/>
+        <rect x="172" y="122" width="126" height="8"/>
+      </g>
+      <!-- 梅枝 -->
+      <g>
+        <path d="M0 40 Q60 60 110 50 Q140 44 170 20" stroke="#5A3D2B" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M70 55 Q90 80 84 104" stroke="#5A3D2B" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <g fill="#E58FA8">
+          <circle cx="40" cy="44" r="8"/><circle cx="104" cy="42" r="9"/><circle cx="150" cy="28" r="8"/><circle cx="86" cy="86" r="7"/><circle cx="84" cy="106" r="6"/>
+        </g>
+        <g fill="#FCEBF0"><circle cx="40" cy="44" r="3"/><circle cx="104" cy="42" r="3"/><circle cx="150" cy="28" r="3"/><circle cx="86" cy="86" r="2.5"/></g>
+      </g>
+      <!-- 飛機 -->
+      <g transform="translate(690 42) rotate(-8)" fill="#fff" stroke="#24356B" stroke-width="2">
+        <path d="M0 10 L60 10 Q72 10 74 14 Q72 18 60 18 L0 18 Q-6 14 0 10 Z"/>
+        <path d="M28 12 L18 -4 L26 -4 L42 12 Z"/><path d="M28 16 L18 32 L26 32 L42 16 Z"/><path d="M2 12 L-4 2 L2 2 L10 12 Z"/>
+      </g>
+      <!-- 城市 -->
+      <g fill="#B9C2DA">
+        <rect x="560" y="150" width="40" height="50"/><rect x="606" y="130" width="34" height="70"/><rect x="646" y="160" width="40" height="40"/>
+        <rect x="960" y="140" width="40" height="60"/><rect x="1006" y="120" width="36" height="80"/><rect x="1048" y="150" width="52" height="50"/>
+        <rect x="330" y="150" width="40" height="50"/><rect x="0" y="160" width="140" height="40"/>
+      </g>
+      <rect x="0" y="198" width="1100" height="22" fill="#FBF7F0"/>
+    </svg>
+  </section>
+
+  <main class="container">
+    <section class="block">
+      <div class="grid four">
+        <div class="card stat"><div class="k">天數</div><div class="v">5 天 4 夜</div></div>
+        <div class="card stat"><div class="k">人數</div><div class="v">8 人</div></div>
+        <div class="card stat"><div class="k">抵達成田</div><div class="v">2/6 14:40</div></div>
+        <div class="card stat"><div class="k">成田起飛</div><div class="v">2/10 18:05</div></div>
+      </div>
+      <p class="muted center" style="margin-top:10px">🧧 2/6 是農曆大年初一、2/10 初五回程。春節連假＋週末，東京人潮會很多，訂票、交通都提早準備。</p>
+    </section>
+
+    <section class="block">
+      <div class="block-title"><span class="seal">急</span><h2>要搶的日期</h2></div>
+      <div class="grid two" id="deadlines"></div>
+    </section>
+
+    <section class="block">
+      <div class="block-title"><span class="seal">変</span><h2>跟原本 PDF 不一樣的地方</h2></div>
+      <div class="card changes">
+        <p class="muted" style="margin-top:0">比對 LINE 群組最新訊息與航班資料後，<b>飯店確實有改</b>：東京市區飯店從 2/7 晚上就開始住，不是 Day 3 才搬。</p>
+        <table>
+          <thead><tr><th>項目</th><th>原本（PDF）</th><th>現在</th></tr></thead>
+          <tbody id="changes"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-title"><span class="seal">飛</span><h2>航班</h2></div>
+      <div class="grid two" id="flights"></div>
+      <p class="muted" id="baggage"></p>
+    </section>
+
+    <section class="block">
+      <div class="block-title"><span class="seal">宿</span><h2>住宿</h2></div>
+      <div class="grid two" id="hotels"></div>
+    </section>
+
+    <section class="block">
+      <div class="block-title"><span class="seal">旅</span><h2>五天行程一覽</h2></div>
+      <div class="grid three" id="dayMini"></div>
+      <p class="center" style="margin-top:14px"><a class="btn" href="itinerary.html">看完整每日行程 →</a> <a class="btn ghost" href="map.html">🗺️ 行程地圖</a></p>
+    </section>
+
+    <section class="block">
+      <div class="block-title"><span class="seal">備</span><h2>出發前待辦</h2></div>
+      <div class="card">
+        <div class="muted" id="todoCount"></div>
+        <div class="progress"><div id="todoBar"></div></div>
+        <ul class="todo-list" id="todos"></ul>
+        <p class="muted small" style="margin-bottom:0">勾選只會記在你自己的手機／電腦裡。</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
