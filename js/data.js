@@ -46,7 +46,8 @@ const DEADLINES = [
 /* ---------- 待辦清單（勾選狀態存在各自手機裡） ---------- */
 const TODOS = [
   { id: "t-tds", text: "搶迪士尼海洋 2/7 門票（12/7 13:00）", due: "2026-12-07" },
-  { id: "t-disneyhotel", text: "訂 2/6 迪士尼度假區飯店（8 人、房型待討論）", due: "盡快" },
+  { id: "t-disneyhotel", text: "確認 2/6 舞濱飯店名稱、地址，補到網站上", due: "盡快" },
+  { id: "t-transfer", text: "確認 3 段接送的上車時間、地點、司機聯絡方式（LINE／電話）", due: "出發前一週" },
   { id: "t-monday", text: "訂 2/7–2/10 MONday 淺草橋（Emma 報價時「尚未訂房」）", due: "盡快" },
   { id: "t-esim", text: "每人準備日本 eSIM／網卡（迪士尼 App 一定要有網路）", due: "1 月" },
   { id: "t-sky", text: "搶 SHIBUYA SKY 2/9 日落場（1/25 23:00）", due: "2027-01-25" },
@@ -100,15 +101,16 @@ const HOTELS = [
   {
     id: "disney-hotel",
     nights: "2/6（1 晚）",
-    name: "迪士尼度假區飯店（待訂）",
-    en: "Tokyo Disney Resort area hotel",
+    name: "舞濱區飯店（名稱待補）",
+    en: "Hotel in the Maihama area (not an official Disney Hotel)",
     status: "todo",
-    statusText: "待決定・待訂",
-    address: "千葉縣浦安市舞濱",
+    statusText: "飯店名稱待確認",
+    address: "千葉縣浦安市舞濱一帶",
     details: [
-      "官方迪士尼飯店（MiraCosta、Ambassador、Toy Story Hotel 等）房客享有「Happy Entry」，可比一般遊客早進園，訂房時確認。",
-      "合作飯店（Hilton、Sheraton、Okura 等，在新浦安／舞濱海邊那一排）較好訂，搭度假區單軌電車或接駁車進園。",
-      "8 人＋大行李，成田機場有利木津巴士直達各飯店門口，最省力。",
+      "看起來不是官方迪士尼飯店，所以沒有「Happy Entry」提早入園，2/7 早上要跟一般遊客一起排隊。",
+      "2/6 由接送車從成田直接送到飯店。",
+      "2/7 早上退房，大行李寄放櫃台，晚上接送車會從迪士尼載大家回來拿行李（Check-in 時先跟櫃台確認可以寄到晚上 21:30 以後）。",
+      "去海洋的方式依飯店而定：合作飯店多有免費接駁巴士，或步行到舞濱站轉迪士尼度假區線（單軌電車）。",
     ],
     map: "https://www.google.com/maps/search/?api=1&query=Tokyo+Disney+Resort+hotels",
   },
@@ -130,6 +132,14 @@ const HOTELS = [
     map: "https://www.google.com/maps/search/?api=1&query=MONday+Apart+Premium+Akihabara+Asakusabashi",
   },
 ];
+/* ---------- 接送（包車） ---------- */
+const TRANSFERS = [
+  { date: "2/6（六）", time: "約 15:45～16:30", from: "成田機場 T2 入境大廳", to: "舞濱區飯店", note: "14:40 落地，入境＋領行李約 60～90 分鐘，車程約 60 分鐘。出關後先聯絡司機。" },
+  { date: "2/7（日）", time: "閉園後 約 21:15～21:30", from: "東京迪士尼海洋", to: "舞濱區飯店（拿行李）→ 淺草橋 MONday", note: "閉園時人潮多，上車地點要事先跟接送公司確認（例如巴士總站或舞濱站附近）。到 MONday 約 22:30。" },
+  { date: "2/10（三）", time: "建議 14:00 出發", from: "淺草橋 MONday", to: "成田機場 T2", note: "車程約 70～90 分鐘。18:05 起飛，15:30 前到機場，留時間給退稅海關確認和報到。" },
+];
+const TRANSFER_NOTE = "三段都是包車接送（8 人＋行李）。上車時間、地點、司機聯絡方式以接送公司確認信為準，確認後可以補在這裡。";
+
 /* 8 人分房估算：3+3+2，3 間 × 3 晚 */
 const HOTEL_ESTIMATE = { rooms: [8600, 8600, 8100], nights: 3 };
 
@@ -138,6 +148,8 @@ const CHANGES = [
   { what: "東京市區飯店", before: "PDF：Day 3（2/8）早上才從迪士尼搬到市區", after: "LINE：2/7 晚上玩完海洋就拉行李去淺草橋 MONday，連住 3 晚（2/7–2/10）" },
   { what: "抵達時間", before: "PDF：中午 12:00 抵達、羽田或成田", after: "實際：JL802 14:40 抵達成田第二航廈，午餐在飛機上吃" },
   { what: "回程時間", before: "PDF：2/10 下午班機，中午前出發去機場", after: "實際：JL809 18:05 成田起飛，2/10 白天可以多玩半天" },
+  { what: "第一晚飯店", before: "PDF／LINE：住迪士尼飯店，隔天可 Happy Entry", after: "看起來不是官方迪士尼飯店（住舞濱區），沒有提早入園" },
+  { what: "交通", before: "原本規劃搭巴士、電車、計程車", after: "3 段包車接送：2/6 成田→舞濱飯店、2/7 迪士尼→回飯店拿行李→淺草橋、2/10 淺草橋→成田" },
   { what: "Day 3 之後", before: "PDF 已排好淺草、新宿澀谷等", after: "Emma：除了 SHIBUYA SKY 必去，其他行程還要趕快定案（下面是依 PDF 調整過的建議版）" },
 ];
 
@@ -167,8 +179,9 @@ const SPOTS = [
     description: "入境時先用 Visit Japan Web 的 QR Code 過入境審查與海關。出境時第二航廈 3 樓辦報到，免稅商品要留時間給海關確認（新退稅制度）。",
     hours: "24 小時",
     transport: [
-      { mode: "bus", text: "利木津巴士直達東京迪士尼度假區各飯店，約 60～90 分鐘（Day 1）" },
-      { mode: "train", text: "都營淺草線直通「Access 特急／京成」到淺草橋，約 70～80 分鐘（Day 5，部分班次需在押上或青砥換車）" },
+      { mode: "taxi", text: "Day 1：包車接機，直接送到舞濱飯店，約 60 分鐘" },
+      { mode: "taxi", text: "Day 5：包車從淺草橋送機，約 70～90 分鐘" },
+      { mode: "train", text: "備案：都營淺草線直通「Access 特急／京成」到淺草橋，約 70～80 分鐘（部分班次需在押上或青砥換車）" },
     ],
     tips: "8 人行李多，入境後先找一個集合點（例如出關後的大廳），清點人數和行李再出發。",
   },
@@ -502,16 +515,16 @@ const SPOTS = [
 const DAYS = [
   {
     day: 1, date: "2027-02-06", dateText: "2/6（六）", lunar: "大年初一",
-    title: "抵達・入住迪士尼", badge: "輕鬆入住", color: "#E2574C",
-    intro: "早上桃園出發，下午到成田，直接搭巴士到舞濱。晚上住迪士尼度假區，隔天直接進園。",
+    title: "抵達・入住舞濱", badge: "輕鬆入住", color: "#E2574C",
+    intro: "早上桃園出發，下午到成田，接送車直接載到舞濱的飯店。晚上住舞濱，隔天直接去海洋。",
     weather: "東京 2 月：白天約 10°C、晚上 2°C",
     items: [
       { time: "07:40", title: "桃園機場第二航廈集合", text: "起飛前 3 小時到。8 人一起辦理報到、託運行李。早餐可以在機場吃。", tags: ["交通", "提醒"] },
       { time: "10:40", title: "JL802 起飛 ✈️", sub: "桃園 T2 → 成田 T2", text: "機上有餐點，就當午餐。飛行約 3 小時，記得把手錶調快 1 小時。", tags: ["交通"] },
       { time: "14:40", title: "抵達成田機場第二航廈", sub: "日本時間", text: "準備好 Visit Japan Web 的 QR Code。春節人多，入境＋領行李抓 60～90 分鐘。出關後在大廳清點人數。", tags: ["交通"], spot: "narita" },
       { time: "15:30", title: "辦網路、Suica、換錢", text: "機場可以領 Welcome Suica（給外國旅客、免押金），或手機錢包直接加 Suica。順便在 7-11 ATM 領點日幣。", tags: ["交通", "提醒"] },
-      { time: "16:00", title: "利木津巴士 → 東京迪士尼度假區", sub: "約 60～90 分鐘・成人約 ¥2,300", text: "巴士直接停在各迪士尼／合作飯店門口，行李放巴士下層，最適合 8 人大行李。也可以考慮預約大型計程車（Jumbo Taxi，一台 9 人座）。", tags: ["交通"] },
-      { time: "17:30", title: "迪士尼度假區飯店 Check-in", sub: "飯店待訂", text: "如果是官方迪士尼飯店，隔天有 Happy Entry 可提早入園。Check-in 時問一下：隔天退房後能不能寄放行李到晚上。", tags: ["提醒"] },
+      { time: "16:00", title: "🚐 接機：成田 → 舞濱飯店", sub: "包車・約 60 分鐘", text: "出關後聯絡司機，8 人＋行李一起上車，直接送到飯店門口。", tags: ["交通"] },
+      { time: "17:00", title: "舞濱區飯店 Check-in", sub: "飯店名稱待補", text: "Check-in 時先問：隔天退房後能不能寄放行李到晚上 21:30 以後（接送車會回來拿）；去海洋有沒有接駁巴士、幾點開始。", tags: ["提醒"] },
       { time: "19:00", title: "Ikspiari／飯店周邊晚餐", text: "Ikspiari 不用門票就能逛，買好隔天的早餐、零食、暖暖包，早點睡養精蓄銳！", tags: ["美食", "購物"], spot: "ikspiari" },
     ],
   },
@@ -521,13 +534,13 @@ const DAYS = [
     intro: "整天給海洋！晚上看完夜間表演，拿行李搬到淺草橋。詳細設施、路線、地圖請看「海洋攻略」頁。",
     weather: "海邊風大，晚上看表演會很冷，穿最保暖的一套",
     items: [
-      { time: "07:30", title: "退房、寄放行李", text: "大行李寄放在飯店櫃台，晚上回來拿。只帶隨身小包進園。", tags: ["提醒"] },
-      { time: "08:00", title: "到海洋入口排隊", text: "週日＋春節，開園前 45～60 分鐘到。官方飯店房客走 Happy Entry 入口。", tags: ["交通"], spot: "tokyo-disneysea" },
+      { time: "07:30", title: "退房、寄放行李", text: "大行李寄放在飯店櫃台，晚上接送車會載大家回來拿。只帶隨身小包進園。", tags: ["提醒"] },
+      { time: "08:00", title: "到海洋入口排隊", text: "週日＋春節，開園前 45～60 分鐘到。不是官方飯店沒有 Happy Entry，越早排越好。搭飯店接駁巴士，或舞濱站轉迪士尼度假區線到「東京迪士尼海洋站」。", tags: ["交通"], spot: "tokyo-disneysea" },
       { time: "開園", title: "一進園就用 App 買 DPA／抽 Priority Pass", text: "負責的人用 App 一次幫 8 個人搶「翱翔：夢幻奇航」或夢幻泉鄉設施的 Disney Premier Access，其他人先去排第一個設施。", tags: ["必去", "提醒"] },
       { time: "全天", title: "園區自由玩", sub: "路線建議見海洋攻略", text: "8 人建議分成 2 組，每 2～3 小時在約定地點集合。App 裡可以看即時等候時間。", tags: ["景點"] },
       { time: "晚間", title: "夜間表演「Believe! Sea of Dreams」", sub: "地中海港灣", text: "約 19:30～20:00 開演（依當日公告），提前 30～60 分鐘卡位，或買 DPA 指定觀賞區。", tags: ["景點"] },
-      { time: "21:00", title: "閉園 → 回飯店拿行李", text: "", tags: ["交通"] },
-      { time: "21:30", title: "搬到淺草橋 MONday", sub: "計程車約 30 分鐘", text: "8 人＋大行李，一般計程車一台只能塞 3～4 人加少量行李，建議事先預約大型計程車（Jumbo Taxi／9 人座），或分 3 台。一般計程車一台約 ¥6,000～¥8,000（22:00 後有深夜加成）。搭電車要 JR 京葉線→八丁堀轉日比谷線→秋葉原轉 JR 總武線，拖行李很累。", tags: ["交通", "提醒"], spot: "monday-asakusabashi" },
+      { time: "21:15", title: "🚐 接送車：迪士尼 → 舞濱飯店拿行李", sub: "包車", text: "閉園人潮多，提早 10 分鐘往約定上車點走，8 人點名到齊再上車。", tags: ["交通", "提醒"] },
+      { time: "21:45", title: "🚐 舞濱飯店 → 淺草橋 MONday", sub: "同一台車・約 30～40 分鐘", text: "到 MONday 約 22:30，入住後早點休息。", tags: ["交通"], spot: "monday-asakusabashi" },
     ],
   },
   {
@@ -564,14 +577,14 @@ const DAYS = [
   {
     day: 5, date: "2027-02-10", dateText: "2/10（三）", lunar: "初五",
     title: "秋葉原・上野 → 回家", badge: "半天彈性", color: "#3D9970",
-    intro: "18:05 的班機，白天還有半天！飯店旁邊就是秋葉原和上野，最後掃貨剛好。14:00 從淺草橋搭都營淺草線直通成田機場。",
+    intro: "18:05 的班機，白天還有半天！飯店旁邊就是秋葉原和上野，最後掃貨剛好。約 14:00 包車從飯店送機。",
     weather: "",
     items: [
       { time: "10:00", title: "退房、行李寄放櫃台", text: "退房時間以飯店公告為準，先問好可以寄放到下午。", tags: ["提醒"], spot: "monday-asakusabashi" },
       { time: "10:30", title: "秋葉原 or 上野阿美橫丁", sub: "或：銀座＋皇居", text: "秋葉原 1 站就到；想再去上野阿美橫丁買零食藥妝，JR 山手線再 2 站。這是最後免稅採買的機會。", tags: ["購物"], spot: "akihabara" },
       { time: "12:30", title: "午餐", text: "", tags: ["美食"], spot: "ueno" },
       { time: "13:30", title: "回飯店拿行李", text: "", tags: ["提醒"] },
-      { time: "14:00", title: "淺草橋 → 成田機場", sub: "都營淺草線直通 Access 特急／京成線，約 70～80 分鐘", text: "看月台螢幕找往「成田空港」的列車，不是每班都直達，部分要在押上或青砥換車。8 人＋行李也可以改搭計程車（約 ¥25,000～¥30,000／台）。", tags: ["交通"] },
+      { time: "14:00", title: "🚐 送機：淺草橋 → 成田機場", sub: "包車・約 70～90 分鐘", text: "上車時間以接送公司確認為準。下午車況可能塞車，寧可早一點出發。", tags: ["交通"] },
       { time: "15:30", title: "抵達成田 T2・退稅・報到", text: "新退稅制度要在出境時讓海關確認商品，免稅品放隨身或託運前先處理（見實用資訊）。", tags: ["交通", "提醒"], spot: "narita" },
       { time: "18:05", title: "JL809 起飛 ✈️", sub: "成田 T2 → 桃園 T2", text: "", tags: ["交通"] },
       { time: "21:15", title: "抵達桃園，回家 🏠", text: "", tags: ["交通"] },

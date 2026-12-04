@@ -68,6 +68,11 @@ document.getElementById("hotels").innerHTML = HOTELS.map(h => `
     <a class="btn sm ghost" href="${h.map}" target="_blank" rel="noopener">Google 地圖 ↗</a>
   </div>`).join("");
 
+document.getElementById("transfers").innerHTML = `<tr><th>日期</th><th>時間</th><th>路線</th></tr>` + TRANSFERS.map(t => `
+  <tr><td style="white-space:nowrap">${escapeHtml(t.date)}</td><td>${escapeHtml(t.time)}</td>
+  <td>${escapeHtml(t.from)} → <b>${escapeHtml(t.to)}</b><div class="muted small">${escapeHtml(t.note)}</div></td></tr>`).join("");
+document.getElementById("transferNote").textContent = "🚐 " + TRANSFER_NOTE;
+
 document.getElementById("dayMini").innerHTML = DAYS.map(d => `
   <a class="card day-mini" style="--c:${d.color}" href="itinerary.html#day${d.day}">
     <div class="d">DAY ${d.day}・${d.dateText}・${d.lunar}</div>
