@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#D9472B">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛩️</text></svg>">
   <link rel="stylesheet" href="vendor/huninn/huninn.css">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=202612041326">
 </head>
 <body>
   <main class="container">
@@ -22,9 +22,9 @@
     <div class="grid three" id="grid"></div>
     <p class="muted center" id="empty" hidden>找不到符合的景點</p>
   </main>
-  <script src="js/data.js"></script>
-  <script src="js/credits.js"></script>
-  <script src="js/common.js"></script>
+  <script src="js/data.js?v=202612041326"></script>
+  <script src="js/credits.js?v=202612041326"></script>
+  <script src="js/common.js?v=202612041326"></script>
   <script>
     renderHeader("spots");
     const FILTERS = [{ id: "all", label: "全部" }, ...DAYS.map(d => ({ id: "d" + d.day, label: "Day " + d.day, color: d.color })), { id: "backup", label: "備用" }];
